@@ -1,279 +1,157 @@
-# 📚 Portal de Empregos Acadêmico em C
+# Academic Job Portal in C
 
-## 📌 Descrição
+## Overview
 
-Este projeto consiste em um sistema de **Portal de Empregos Acadêmico**, desenvolvido em linguagem **C**, com o objetivo de conectar **empresas**, **alunos** e **ex-alunos** de uma instituição.
+An academic job portal built in **C** to connect **employers**, **students**, and **alumni** at an institution.
 
-O sistema permite cadastro e login de usuários, publicação de vagas, candidaturas, seleção de candidatos e gerenciamento administrativo. Os dados são armazenados em arquivos `.txt`, simulando um banco de dados simples.
+The system supports registration and sign-in, job postings, applications, candidate selection, and administration. It uses `.txt` files as a simple data store.
 
----
+## Project goals
 
-## 🎯 Objetivo
+- Give employers a way to post openings, review applicants, and select candidates.
+- Let students and alumni browse openings and apply.
+- Give administrators tools to manage users, employers, postings, and reports.
 
-Criar uma aplicação simples e funcional onde:
+## User roles
 
-- Empresas possam divulgar oportunidades
-- Alunos e ex-alunos possam visualizar e se candidatar a vagas
-- Empresas possam analisar e selecionar candidatos
-- Administradores possam gerenciar usuários, empresas, vagas e relatórios
+### Employer
 
----
+- Register and sign in.
+- Create, edit, delete, or deactivate job postings.
+- Review applicants and select candidates.
 
-## 👥 Tipos de Usuários
+### Student or alumnus
 
-### 🏢 Empresa
+- Register and sign in.
+- Browse available jobs and filter by field.
+- Apply for openings and see which applications were selected.
 
-Pode:
+### Administrator
 
-- Se cadastrar
-- Fazer login
-- Criar vagas
-- Editar vagas
-- Excluir/desativar vagas
-- Visualizar candidatos
-- Selecionar candidatos
+- Sign in and create additional administrators.
+- List users, employers, and job postings.
+- Remove users and remove or deactivate job postings.
+- Generate a system-wide report.
 
-### 👨‍🎓 Aluno / Ex-aluno
-
-Pode:
-
-- Se cadastrar
-- Fazer login
-- Visualizar vagas disponíveis
-- Buscar vagas por área
-- Candidatar-se a vagas
-- Visualizar vagas em que foi selecionado
-
-### 🛡️ Administrador
-
-Pode:
-
-- Fazer login
-- Criar novos administradores
-- Listar usuários
-- Remover usuários
-- Listar empresas
-- Listar vagas
-- Remover/desativar vagas
-- Gerar relatório geral do sistema
-
-> Admin padrão:
+> Default administrator account for the local academic demo:
 >
 > Email: `admin`  
-> Senha: `admin123`
+> Password: `admin123`
 
----
+## Registration
 
-## 🔐 Funcionalidades Principais
+### Employer
 
-### 📝 Cadastro de Usuários
+- Email address
+- Password
+- Field of work
 
-#### Empresa
+### Student or alumnus
 
-- Email
-- Senha
-- Área de atuação
+- Email address
+- Password
+- Field of interest
+- Academic status (current student or alumnus)
+- Current semester for students
 
-#### Aluno / Ex-aluno
+## Job postings
 
-- Email
-- Senha
-- Área de atuação
-- Situação acadêmica:
-  - Aluno em formação
-  - Ex-aluno
-- Período atual, caso ainda esteja em formação
+A posting includes:
 
----
+- Automatically assigned ID
+- Title and field
+- Description and requirements
+- Employer's email address
+- Total and filled openings
+- Status (active or inactive/closed)
 
-## 💼 Cadastro de Vagas
+## Browsing and searching
 
-As empresas podem cadastrar vagas com:
+Students can list active postings or search by field. Employers and administrators can also view the registered postings.
 
-- ID automático
-- Título
-- Área
-- Descrição
-- Requisitos
-- Email da empresa responsável
-- Quantidade total de vagas
-- Quantidade de vagas preenchidas
-- Status:
-  - Ativa
-  - Inativa/encerrada
+## Applications
 
----
+1. The applicant browses available postings and chooses one by ID.
+2. The system records the application.
+3. The employer reviews applications and can select candidates.
+4. The system closes the posting automatically when all openings are filled.
 
-## 🔍 Visualização e Busca de Vagas
+Student and alumni accounts can apply once per active posting. Only employers can select candidates.
 
-Alunos podem:
+## Administration
 
-- Listar vagas ativas
-- Buscar vagas por área
+Administrators can create more administrator accounts, list users and employers, remove users, and remove or deactivate postings. The system-wide report includes:
 
-Empresas e administradores também podem visualizar as vagas cadastradas.
+- Total users, with counts for administrators, employers, students, and alumni
+- Active and inactive postings
+- Submitted, selected, and rejected applications
 
----
+## Data storage
 
-## 📩 Sistema de Candidatura
-
-Fluxo:
-
-1. O aluno visualiza as vagas disponíveis
-2. Escolhe uma vaga pelo ID
-3. O sistema registra a candidatura
-4. A empresa visualiza os candidatos
-5. A empresa pode selecionar candidatos
-6. Quando todas as vagas forem preenchidas, a vaga é encerrada automaticamente
-
-### Regras
-
-- Apenas alunos podem se candidatar
-- Não é permitido se candidatar duas vezes na mesma vaga
-- Não é possível se candidatar a vagas inativas
-- Apenas empresas podem selecionar candidatos
-- A vaga é encerrada automaticamente quando todas as vagas forem preenchidas
-
----
-
-## 🛡️ Área Administrativa
-
-O administrador pode:
-
-- Criar novos administradores
-- Listar todos os usuários
-- Remover usuários
-- Listar empresas cadastradas
-- Listar vagas
-- Remover/desativar vagas
-- Gerar relatório geral com:
-  - Total de usuários
-  - Total de admins
-  - Total de empresas
-  - Total de alunos
-  - Total de ex-alunos
-  - Total de vagas ativas e inativas
-  - Total de candidaturas enviadas, selecionadas e não selecionadas
-
----
-
-## 💾 Armazenamento de Dados
-
-O sistema utiliza arquivos `.txt` para armazenar os dados:
+The system stores data in three `.txt` files:
 
 - `usuarios.txt`
 - `vagas.txt`
 - `candidaturas.txt`
 
-Os dados são salvos em formato separado por `|`, permitindo leitura e gravação dos registros com `fprintf` e `fscanf`.
+Records use `|` as a field separator and are written and read with `fprintf` and `fscanf`.
 
----
+## Business rules
 
-## ⚙️ Regras de Negócio
+- Only employers can create, edit, or remove postings.
+- Only students and alumni can apply.
+- Only administrators can access the administration menu.
+- Email addresses must be unique and pass basic format validation.
+- Required fields cannot be empty, and overly long input is rejected.
+- A posting closes when all openings are filled. Any applications still pending are marked as “Não Selecionado” (Not Selected).
 
-- Apenas empresas podem criar, editar e excluir vagas
-- Apenas alunos e ex-alunos podem se candidatar
-- Apenas administradores podem acessar o menu administrativo
-- Não é permitido cadastro com email duplicado
-- O sistema valida formato básico de email
-- Campos obrigatórios não podem ficar vazios
-- Textos muito grandes são bloqueados para evitar erros
-- Vagas preenchidas são encerradas automaticamente
-- Candidaturas pendentes de vagas encerradas são marcadas como “Não Selecionado”
+## System structure
 
----
+- Main menu and registration and sign-in menu
+- Menus for employers, students, and administrators
+- Modules for users, postings, applications, and tests
+- Utilities for validation, safe input, clearing the screen, and showing a loading bar
 
-## 🧱 Estrutura do Sistema
+## Technologies
 
-O sistema é organizado em:
+- C and `struct`
+- File I/O with `fopen`, `fprintf`, `fscanf`, and `fclose`
+- String and input handling with `strcmp`, `strcpy`, and `fgets`
+- Interactive terminal menus and input validation
+- Basic Windows and Linux compatibility
 
-- Menu principal
-- Menu de login/cadastro
-- Menu da empresa
-- Menu do aluno
-- Menu do administrador
-- Módulo de usuários
-- Módulo de vagas
-- Módulo de candidaturas
-- Módulo de testes
-- Funções utilitárias para validação, leitura segura, limpeza de tela e barra de carregamento
+## Built-in tests
 
----
+The main menu includes a basic test suite. It checks that valid email addresses are accepted, addresses missing `@` or a dot are rejected, and lookups handle missing postings and applications.
 
-## 🛠️ Tecnologias Utilizadas
+## Build and run
 
-- Linguagem C
-- `struct`
-- `fopen`
-- `fprintf`
-- `fscanf`
-- `fclose`
-- `strcmp`
-- `strcpy`
-- `fgets`
-- Manipulação de arquivos `.txt`
-- Menus interativos no terminal
-- Validações de entrada
-- Compatibilidade básica com Windows e Linux
-
----
-
-## 🧪 Testes Internos
-
-O sistema possui uma opção no menu principal para executar testes básicos, incluindo:
-
-- Validação de email correto
-- Rejeição de email sem `@`
-- Rejeição de email sem ponto
-- Verificação de vaga inexistente
-- Verificação de candidatura inexistente
-
----
-
-## ▶️ Como Executar
-
-Compile o programa:
+Compile the program:
 
 ```bash
 gcc trabalho.c -o trabalho
-````
+```
 
-Execute:
+On Linux, run:
 
 ```bash
 ./trabalho
 ```
 
-No Windows, o executável pode ser iniciado com:
+On Windows, launch:
 
 ```bash
 trabalho.exe
 ```
 
----
+## Contributors
 
-## 👨‍💻 Contribuintes
+- [Cássio Filipe Meireles de Carvalho Braga](https://github.com/Cassio06)
+- [Charlys Arthur Daher de Medeiros Salmento](https://github.com/Charlys7)
+- [Gabriel de Assis Buhatem](https://github.com/GabrieldeAssisBuhatem)
+- [Cezar Gabriel de Souza Vicente Mendes](https://github.com/gavriEl07)
+- [Lukas Souza Melo](https://github.com/rdzzz-cmd)
 
-- Cássio Filipe Meireles de Carvalho Braga  
-  GitHub: https://github.com/Cassio06
+## License
 
-- Charlys Arthur Daher de Medeiros Salmento  
-  GitHub: https://github.com/Charlys7
-
-- Gabriel de Assis Buhatem  
-  GitHub: https://github.com/GabrieldeAssisBuhatem
-
-- Cezar Gabriel de Souza Vicente Mendes  
-  GitHub: https://github.com/gavriEl07
-
-- Lukas Souza Melo  
-  GitHub: https://github.com/rdzzz-cmd
-
----
-
-## 📄 Licença
-
-Este projeto é de uso acadêmico e livre para estudos, testes e melhorias.
-
-```
-```
+This academic project is available for study, testing, and improvement.
